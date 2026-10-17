@@ -16,14 +16,13 @@ struct boothsApp: App {
             ZStack {
                 if showSplash {
                     SplashScreen()
-                        .transition(.opacity)
                 } else {
-                    SplashScreen()
+                    HomeView()
                 }
             }
             
             .task {
-                try? await Task.sleep(for: .seconds(1.5))
+                try? await Task.sleep(for: .seconds(4))
                 withAnimation { showSplash = false }
             }
         }
