@@ -20,6 +20,8 @@ struct SplashScreen: View {
 
             
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.background).ignoresSafeArea())
     }
     
 }
