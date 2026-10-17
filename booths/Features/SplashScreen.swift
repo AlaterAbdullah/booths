@@ -10,9 +10,12 @@ import Foundation
 
 struct SplashScreen: View {
     var body: some View {
-        VStack {
+        ZStack {
+            Color(.systemBackground).ignoresSafeArea()
             Image("booths_logo")
                 .resizable()
+                .scaledToFit()
+                .frame(width: 180)
         }
     }
     

@@ -9,9 +9,23 @@ import SwiftUI
 
 @main
 struct boothsApp: App {
+    @State private var showSplash = true
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ZStack {
+                if showSplash {
+                    SplashScreen()
+                        .transition(.opacity)
+                } else {
+                    SplashScreen()
+                }
+            }
+            
+            .task {
+                try? await Task.sleep(for: .seconds(1.5))
+                withAnimation { showSplash = false }
+            }
         }
     }
 }
