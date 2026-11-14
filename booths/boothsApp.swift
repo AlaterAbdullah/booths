@@ -17,7 +17,7 @@ struct boothsApp: App {
                 if showSplash {
                     SplashScreen()
                 } else {
-                    HomeView()
+                    MainTabView()
                 }
             }
             
