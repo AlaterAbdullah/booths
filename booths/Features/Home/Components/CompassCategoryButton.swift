@@ -30,3 +30,11 @@ struct CompassCategoryButton: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
+
+#Preview {
+    HStack(spacing: 24) {
+        CompassCategoryButton(category: .preview, isSelected: false, diameter: 56, onTap: {})
+        CompassCategoryButton(category: .preview, isSelected: true, diameter: 56, onTap: {})
+    }
+    .padding()
+}

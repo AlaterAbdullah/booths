@@ -11,13 +11,26 @@ import SwiftUI
 final class HomeViewModel {
     let categories: [ShopCategory]
     private(set) var selectedCategory: ShopCategory?
-    /// Cumulative needle angle. It is never wrapped to 0–360°, so the needle
-    /// always turns the short way (e.g. from Food to Clothes it moves +60°, not -300°).
     private(set) var needleRotation: Angle = .zero
+    private let catalog: BoothCatalog
 
-    init(categories: [ShopCategory] = ShopCategory.defaultCategories) {
+    init(
+        categories: [ShopCategory] = ShopCategory.defaultCategories,
+        catalog: BoothCatalog = SampleBoothCatalog()
+    ) {
         self.categories = categories
+        self.catalog = catalog
         self.selectedCategory = categories.first
+    }
+
+    var boothsInSelectedCategory: [Booth] {
+        guard let selectedCategory else { return [] }
+        return catalog.booths(in: selectedCategory.id)
+    }
+
+    var trendingProductsInSelectedCategory: [Product] {
+        guard let selectedCategory else { return [] }
+        return catalog.trendingProducts(in: selectedCategory.id)
     }
 
     func isSelected(_ category: ShopCategory) -> Bool {

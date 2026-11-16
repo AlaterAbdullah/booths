@@ -1,7 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "Hello, world!": {},
     "category_accessories": {
       "extractionState": "manual",
       "localizations": {
@@ -121,6 +120,23 @@
         }
       }
     },
+    "home_booths_in_category %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متاجر %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ booths"
+          }
+        }
+      }
+    },
     "home_compass_hint": {
       "extractionState": "manual",
       "localizations": {
@@ -151,6 +167,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Home Screen"
+          }
+        }
+      }
+    },
+    "home_trending_in_category %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأكثر رواجًا في %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trending in %@"
           }
         }
       }
