@@ -21,6 +21,6 @@ final class BoothViewModel {
 
     /// The booth's category icon, shown on product tiles that have no photo yet.
     var productPlaceholderSymbolName: String {
-        ShopCategory.defaultCategories.first { $0.id == booth.categoryID }?.symbolName ?? "bag"
+        ShopCategory.symbolName(forCategoryID: booth.categoryID)
     }
 }

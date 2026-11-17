@@ -24,3 +24,10 @@ extension ShopCategory {
         ShopCategory(id: "food", title: "category_food", symbolName: "fork.knife")
     ]
 }
+
+extension ShopCategory {
+    /// The icon of a category, used on product tiles that have no photo yet.
+    static func symbolName(forCategoryID categoryID: ShopCategory.ID) -> String {
+        defaultCategories.first { $0.id == categoryID }?.symbolName ?? "bag"
+    }
+}

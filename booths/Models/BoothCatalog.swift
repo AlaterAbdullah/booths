@@ -12,6 +12,7 @@ import Foundation
 /// later a backend-powered type will conform to the same protocol.
 protocol BoothCatalog {
     func booths(in categoryID: ShopCategory.ID) -> [Booth]
+    func booth(withID boothID: Booth.ID) -> Booth?
     func products(ofBooth boothID: Booth.ID) -> [Product]
     func reviews(ofBooth boothID: Booth.ID) -> [Review]
 }
@@ -22,6 +23,10 @@ struct SampleBoothCatalog: BoothCatalog {
 
     func booths(in categoryID: ShopCategory.ID) -> [Booth] {
         Self.allBooths.filter { $0.categoryID == categoryID }
+    }
+
+    func booth(withID boothID: Booth.ID) -> Booth? {
+        Self.allBooths.first { $0.id == boothID }
     }
 
     func products(ofBooth boothID: Booth.ID) -> [Product] {
@@ -69,7 +74,21 @@ struct SampleBoothCatalog: BoothCatalog {
 
     private static let allProducts: [Product] = [
         product("oversized-tee", "Oversized Tee", booth: "jenzatak", category: "clothes", price: 14),
-        product("wool-beanie", "Wool Beanie", booth: "nour-knits", category: "clothes", price: 9),
+        Product(
+            id: "wool-beanie",
+            name: "Wool Beanie",
+            boothID: "nour-knits",
+            categoryID: "clothes",
+            price: 9,
+            currencyCode: currencyCode,
+            description: "Hand-knitted from soft merino wool. Warm, stretchy, and machine washable at 30°.",
+            sizes: ["S", "M", "L"],
+            colors: [
+                ProductColor(name: "Green", hex: "0F6E56"),
+                ProductColor(name: "Purple", hex: "534AB7"),
+                ProductColor(name: "Rust", hex: "993C1D")
+            ]
+        ),
         product("baby-booties", "Baby Booties", booth: "nour-knits", category: "clothes", price: 7),
         product("pom-cap", "Pom Cap", booth: "nour-knits", category: "clothes", price: 11),
         product("knit-cardigan", "Knit Cardigan", booth: "nour-knits", category: "clothes", price: 24),

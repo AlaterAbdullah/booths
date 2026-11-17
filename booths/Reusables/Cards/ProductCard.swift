@@ -22,8 +22,7 @@ struct ProductCard: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(Color(.brandNavy))
                 .lineLimit(1)
-            // Hide trailing zeros: "JOD 14" rather than "JOD 14.000", but keep real fractions like "JOD 2.5".
-            Text(product.price, format: .currency(code: product.currencyCode).precision(.fractionLength(0...3)))
+            Text(product.formattedPrice)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color(.brandOrange))
         }
@@ -33,7 +32,7 @@ struct ProductCard: View {
 
     private var productImage: some View {
         Group {
-            if let imageURL = product.imageURL {
+            if let imageURL = product.imageURLs.first {
                 AsyncImage(url: imageURL) { image in
                     image.resizable().scaledToFill()
                 } placeholder: {

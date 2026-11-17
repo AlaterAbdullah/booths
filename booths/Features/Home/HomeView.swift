@@ -16,6 +16,9 @@ struct HomeView: View {
                 .navigationDestination(for: Booth.self) { booth in
                     BoothView(booth: booth)
                 }
+                .navigationDestination(for: Product.self) { product in
+                    ProductView(product: product)
+                }
         }
     }
 
