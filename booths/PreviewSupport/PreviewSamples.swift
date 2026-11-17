@@ -15,7 +15,7 @@ extension ShopCategory {
 }
 
 extension Booth {
-    static let preview = Booth(id: "urban-tee", name: "Urban Tee", categoryID: "clothes", rating: 4.8)
+    static let preview = Booth(id: "nour-knits", name: "Nour Knits", categoryID: "clothes", rating: 4.9, city: "Irbid", isHomeBusiness: true)
     static let previewList = SampleBoothCatalog().booths(in: ShopCategory.preview.id)
 }
 
@@ -28,5 +28,5 @@ extension Product {
         price: 14,
         currencyCode: "JOD"
     )
-    static let previewList = SampleBoothCatalog().trendingProducts(in: ShopCategory.preview.id)
+    static let previewList = SampleBoothCatalog().products(in: ShopCategory.preview.id)
 }

@@ -12,7 +12,7 @@ import Foundation
 /// later a backend-powered type will conform to the same protocol.
 protocol BoothCatalog {
     func booths(in categoryID: ShopCategory.ID) -> [Booth]
-    func trendingProducts(in categoryID: ShopCategory.ID) -> [Product]
+    func products(in categoryID: ShopCategory.ID) -> [Product]
 }
 
 /// Hard-coded booths and products used until the backend exists.
@@ -23,16 +23,16 @@ struct SampleBoothCatalog: BoothCatalog {
         Self.allBooths.filter { $0.categoryID == categoryID }
     }
 
-    func trendingProducts(in categoryID: ShopCategory.ID) -> [Product] {
+    func products(in categoryID: ShopCategory.ID) -> [Product] {
         Self.allProducts.filter { $0.categoryID == categoryID }
     }
 
     private static let allBooths: [Booth] = [
-        Booth(id: "urban-tee", name: "Urban Tee", categoryID: "clothes", rating: 4.8),
-        Booth(id: "nour-knits", name: "Nour Knits", categoryID: "clothes", rating: 4.9),
-        Booth(id: "sahara-wear", name: "Sahara Wear", categoryID: "clothes", rating: 4.6),
-        Booth(id: "denim-lab", name: "Denim Lab", categoryID: "clothes", rating: 4.5),
-        Booth(id: "step-up", name: "Step Up", categoryID: "shoes", rating: 4.7),
+        Booth(id: "jenzatak", name: "Jenzatak", categoryID: "clothes", rating: 4.8),
+        Booth(id: "leo-jeans", name: "Leo Jeans", categoryID: "clothes", rating: 4.9),
+        Booth(id: "jobedu", name: "Jobedu", categoryID: "clothes", rating: 4.6),
+        Booth(id: "abayatom", name: "Abayatkom", categoryID: "clothes", rating: 4.5),
+        Booth(id: "step-up", name: "Foot Locker", categoryID: "shoes", rating: 4.7),
         Booth(id: "kicks-corner", name: "Kicks Corner", categoryID: "shoes", rating: 4.4),
         Booth(id: "sole-story", name: "Sole Story", categoryID: "shoes", rating: 4.8),
         Booth(id: "lulu-bags", name: "Lulu Bags", categoryID: "accessories", rating: 4.9),
@@ -44,9 +44,22 @@ struct SampleBoothCatalog: BoothCatalog {
         Booth(id: "nest-decor", name: "Nest Decor", categoryID: "home", rating: 4.7),
         Booth(id: "clay-pots", name: "Clay Pots", categoryID: "home", rating: 4.8),
         Booth(id: "soft-sleep", name: "Soft Sleep", categoryID: "home", rating: 4.4),
-        Booth(id: "mamas-maamoul", name: "Mama's Maamoul", categoryID: "food", rating: 5.0),
+        Booth(id: "mamas-maamoul", name: "Mama's Maamoul", categoryID: "food", rating: 5.0, city: "Amman", isHomeBusiness: true),
         Booth(id: "bean-booth", name: "Bean Booth", categoryID: "food", rating: 4.6),
-        Booth(id: "zaatar-kitchen", name: "Zaatar Kitchen", categoryID: "food", rating: 4.8)
+        Booth(id: "zaatar-kitchen", name: "Zaatar Kitchen", categoryID: "food", rating: 4.8, city: "Salt", isHomeBusiness: true),
+        Booth(id: "tetas-pickles", name: "Teta's Pickles", categoryID: "food", rating: 4.9, city: "Irbid", isHomeBusiness: true),
+        // Home businesses
+        Booth(id: "nour-knits", name: "Nour Knits", categoryID: "clothes", rating: 4.9, city: "Irbid", isHomeBusiness: true),
+        Booth(id: "little-loom", name: "Little Loom", categoryID: "clothes", rating: 4.7, city: "Amman", isHomeBusiness: true),
+        Booth(id: "mira-modest", name: "Mira Modest", categoryID: "clothes", rating: 4.8, city: "Zarqa", isHomeBusiness: true),
+        Booth(id: "sole-sisters", name: "Sole Sisters", categoryID: "shoes", rating: 4.6, city: "Amman", isHomeBusiness: true),
+        Booth(id: "hand-stitch", name: "Hand Stitch", categoryID: "shoes", rating: 4.8, city: "Madaba", isHomeBusiness: true),
+        Booth(id: "beads-by-rana", name: "Beads by Rana", categoryID: "accessories", rating: 4.9, city: "Zarqa", isHomeBusiness: true),
+        Booth(id: "mira-crafts", name: "Mira Crafts", categoryID: "accessories", rating: 4.5, city: "Amman", isHomeBusiness: true),
+        Booth(id: "olive-soap", name: "Olive Soap Co.", categoryID: "beauty", rating: 4.8, city: "Ajloun", isHomeBusiness: true),
+        Booth(id: "henna-house", name: "Henna House", categoryID: "beauty", rating: 4.7, city: "Madaba", isHomeBusiness: true),
+        Booth(id: "woven-nest", name: "Woven Nest", categoryID: "home", rating: 4.9, city: "Karak", isHomeBusiness: true),
+        Booth(id: "clay-hands", name: "Clay Hands", categoryID: "home", rating: 4.6, city: "Amman", isHomeBusiness: true)
     ]
 
     private static let allProducts: [Product] = [

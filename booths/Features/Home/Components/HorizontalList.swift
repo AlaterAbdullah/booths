@@ -48,11 +48,11 @@ struct HorizontalList<Item: Identifiable, Card: View>: View {
     }
 }
 
-#Preview("Products") {
+#Preview("Home businesses") {
     HorizontalList(
-        title: Text(verbatim: "Trending in Clothes"),
-        items: Product.previewList)
-    { product in
-        ProductCard(product: product, placeholderSymbolName: ShopCategory.preview.symbolName)
+        title: Text(verbatim: "Home businesses in Clothes"),
+        items: Booth.previewList.filter(\.isHomeBusiness))
+    { booth in
+        BoothWideCard(booth: booth)
     }
 }

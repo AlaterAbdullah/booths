@@ -36,7 +36,7 @@ struct HomeView: View {
             .accessibilityLabel(Text("home_screen"))
     }
 
-    /// Booths and trending products for the selected category.
+    /// Shops, then home businesses, for the selected category.
     /// Fades and slides in again each time the category changes, just after the needle moves.
     private var selectedCategoryContent: some View {
         ZStack(alignment: .top) {
@@ -45,15 +45,15 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 28) {
                     HorizontalList(
                         title: Text("home_booths_in_category \(categoryName)"),
-                        items: viewModel.boothsInSelectedCategory
+                        items: viewModel.shopsInSelectedCategory
                     ) { booth in
                         BoothCard(booth: booth)
                     }
                     HorizontalList(
-                        title: Text("home_trending_in_category \(categoryName)"),
-                        items: viewModel.trendingProductsInSelectedCategory
-                    ) { product in
-                        ProductCard(product: product, placeholderSymbolName: category.symbolName)
+                        title: Text("home_home_businesses_in_category \(categoryName)"),
+                        items: viewModel.homeBusinessesInSelectedCategory
+                    ) { booth in
+                        BoothWideCard(booth: booth)
                     }
                 }
                 .id(category.id)

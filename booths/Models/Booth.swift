@@ -13,5 +13,8 @@ struct Booth: Identifiable {
     let name: String
     let categoryID: ShopCategory.ID
     let rating: Double
+    var city: String? = nil
+    var isHomeBusiness: Bool = false
     var logoURL: URL? = nil
+    var coverURL: URL? = nil
 }

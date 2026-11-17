@@ -23,14 +23,18 @@ final class HomeViewModel {
         self.selectedCategory = categories.first
     }
 
-    var boothsInSelectedCategory: [Booth] {
-        guard let selectedCategory else { return [] }
-        return catalog.booths(in: selectedCategory.id)
+    /// Shops and brands in the selected category (home businesses have their own row).
+    var shopsInSelectedCategory: [Booth] {
+        boothsInSelectedCategory.filter { !$0.isHomeBusiness }
     }
 
-    var trendingProductsInSelectedCategory: [Product] {
+    var homeBusinessesInSelectedCategory: [Booth] {
+        boothsInSelectedCategory.filter(\.isHomeBusiness)
+    }
+
+    private var boothsInSelectedCategory: [Booth] {
         guard let selectedCategory else { return [] }
-        return catalog.trendingProducts(in: selectedCategory.id)
+        return catalog.booths(in: selectedCategory.id)
     }
 
     func isSelected(_ category: ShopCategory) -> Bool {

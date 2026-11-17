@@ -154,6 +154,23 @@
         }
       }
     },
+    "home_home_businesses_in_category %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاريع منزلية في %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home businesses in %@"
+          }
+        }
+      }
+    },
     "home_screen": {
       "extractionState": "manual",
       "localizations": {
@@ -167,23 +184,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Home Screen"
-          }
-        }
-      }
-    },
-    "home_trending_in_category %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الأكثر رواجًا في %@"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trending in %@"
           }
         }
       }
