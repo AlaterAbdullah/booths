@@ -23,10 +23,10 @@ extension Product {
     static let preview = Product(
         id: "oversized-tee",
         name: "Oversized Tee",
-        boothID: "urban-tee",
+        boothID: "jenzatak",
         categoryID: "clothes",
         price: 14,
         currencyCode: "JOD"
     )
-    static let previewList = SampleBoothCatalog().products(in: ShopCategory.preview.id)
+    static let previewList = SampleBoothCatalog().products(ofBooth: Booth.preview.id)
 }

@@ -10,6 +10,16 @@ struct HomeView: View {
     @State private var viewModel = HomeViewModel()
 
     var body: some View {
+        NavigationStack {
+            content
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: Booth.self) { booth in
+                    BoothView(booth: booth)
+                }
+        }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(spacing: 0) {
                 header
@@ -47,13 +57,19 @@ struct HomeView: View {
                         title: Text("home_booths_in_category \(categoryName)"),
                         items: viewModel.shopsInSelectedCategory
                     ) { booth in
-                        BoothCard(booth: booth)
+                        NavigationLink(value: booth) {
+                            BoothCard(booth: booth)
+                        }
+                        .buttonStyle(.plain)
                     }
                     HorizontalList(
                         title: Text("home_home_businesses_in_category \(categoryName)"),
                         items: viewModel.homeBusinessesInSelectedCategory
                     ) { booth in
-                        BoothWideCard(booth: booth)
+                        NavigationLink(value: booth) {
+                            BoothWideCard(booth: booth)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 .id(category.id)

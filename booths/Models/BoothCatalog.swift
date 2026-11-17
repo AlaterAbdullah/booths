@@ -12,7 +12,8 @@ import Foundation
 /// later a backend-powered type will conform to the same protocol.
 protocol BoothCatalog {
     func booths(in categoryID: ShopCategory.ID) -> [Booth]
-    func products(in categoryID: ShopCategory.ID) -> [Product]
+    func products(ofBooth boothID: Booth.ID) -> [Product]
+    func reviews(ofBooth boothID: Booth.ID) -> [Review]
 }
 
 /// Hard-coded booths and products used until the backend exists.
@@ -23,33 +24,37 @@ struct SampleBoothCatalog: BoothCatalog {
         Self.allBooths.filter { $0.categoryID == categoryID }
     }
 
-    func products(in categoryID: ShopCategory.ID) -> [Product] {
-        Self.allProducts.filter { $0.categoryID == categoryID }
+    func products(ofBooth boothID: Booth.ID) -> [Product] {
+        Self.allProducts.filter { $0.boothID == boothID }
+    }
+
+    func reviews(ofBooth boothID: Booth.ID) -> [Review] {
+        Self.allReviews.filter { $0.boothID == boothID }
     }
 
     private static let allBooths: [Booth] = [
-        Booth(id: "jenzatak", name: "Jenzatak", categoryID: "clothes", rating: 4.8),
-        Booth(id: "leo-jeans", name: "Leo Jeans", categoryID: "clothes", rating: 4.9),
-        Booth(id: "jobedu", name: "Jobedu", categoryID: "clothes", rating: 4.6),
-        Booth(id: "abayatom", name: "Abayatkom", categoryID: "clothes", rating: 4.5),
-        Booth(id: "step-up", name: "Foot Locker", categoryID: "shoes", rating: 4.7),
-        Booth(id: "kicks-corner", name: "Kicks Corner", categoryID: "shoes", rating: 4.4),
-        Booth(id: "sole-story", name: "Sole Story", categoryID: "shoes", rating: 4.8),
-        Booth(id: "lulu-bags", name: "Lulu Bags", categoryID: "accessories", rating: 4.9),
-        Booth(id: "time-kiosk", name: "Time Kiosk", categoryID: "accessories", rating: 4.3),
-        Booth(id: "golden-thread", name: "Golden Thread", categoryID: "accessories", rating: 4.7),
-        Booth(id: "oud-house", name: "Oud House", categoryID: "beauty", rating: 4.9),
-        Booth(id: "glow-jar", name: "Glow Jar", categoryID: "beauty", rating: 4.6),
-        Booth(id: "kohl-co", name: "Kohl & Co.", categoryID: "beauty", rating: 4.5),
-        Booth(id: "nest-decor", name: "Nest Decor", categoryID: "home", rating: 4.7),
-        Booth(id: "clay-pots", name: "Clay Pots", categoryID: "home", rating: 4.8),
-        Booth(id: "soft-sleep", name: "Soft Sleep", categoryID: "home", rating: 4.4),
+        Booth(id: "jenzatak", name: "Jenzatak", categoryID: "clothes", rating: 4.8, city: "Amman", story: "Graphic T-shirts and hoodies designed in Amman."),
+        Booth(id: "leo-jeans", name: "Leo Jeans", categoryID: "clothes", rating: 4.9, city: "Amman"),
+        Booth(id: "jobedu", name: "Jobedu", categoryID: "clothes", rating: 4.6, city: "Amman"),
+        Booth(id: "abayatom", name: "Abayatkom", categoryID: "clothes", rating: 4.5, city: "Amman"),
+        Booth(id: "step-up", name: "Foot Locker", categoryID: "shoes", rating: 4.7, city: "Amman"),
+        Booth(id: "kicks-corner", name: "Kicks Corner", categoryID: "shoes", rating: 4.4, city: "Amman"),
+        Booth(id: "sole-story", name: "Sole Story", categoryID: "shoes", rating: 4.8, city: "Amman"),
+        Booth(id: "lulu-bags", name: "Lulu Bags", categoryID: "accessories", rating: 4.9, city: "Amman"),
+        Booth(id: "time-kiosk", name: "Time Kiosk", categoryID: "accessories", rating: 4.3, city: "Amman"),
+        Booth(id: "golden-thread", name: "Golden Thread", categoryID: "accessories", rating: 4.7, city: "Amman"),
+        Booth(id: "oud-house", name: "Oud House", categoryID: "beauty", rating: 4.9, city: "Amman"),
+        Booth(id: "glow-jar", name: "Glow Jar", categoryID: "beauty", rating: 4.6, city: "Amman"),
+        Booth(id: "kohl-co", name: "Kohl & Co.", categoryID: "beauty", rating: 4.5, city: "Amman"),
+        Booth(id: "nest-decor", name: "Nest Decor", categoryID: "home", rating: 4.7, city: "Amman"),
+        Booth(id: "clay-pots", name: "Clay Pots", categoryID: "home", rating: 4.8, city: "Amman"),
+        Booth(id: "soft-sleep", name: "Soft Sleep", categoryID: "home", rating: 4.4, city: "Amman"),
         Booth(id: "mamas-maamoul", name: "Mama's Maamoul", categoryID: "food", rating: 5.0, city: "Amman", isHomeBusiness: true),
-        Booth(id: "bean-booth", name: "Bean Booth", categoryID: "food", rating: 4.6),
+        Booth(id: "bean-booth", name: "Bean Booth", categoryID: "food", rating: 4.6, city: "Amman"),
         Booth(id: "zaatar-kitchen", name: "Zaatar Kitchen", categoryID: "food", rating: 4.8, city: "Salt", isHomeBusiness: true),
         Booth(id: "tetas-pickles", name: "Teta's Pickles", categoryID: "food", rating: 4.9, city: "Irbid", isHomeBusiness: true),
         // Home businesses
-        Booth(id: "nour-knits", name: "Nour Knits", categoryID: "clothes", rating: 4.9, city: "Irbid", isHomeBusiness: true),
+        Booth(id: "nour-knits", name: "Nour Knits", categoryID: "clothes", rating: 4.9, city: "Irbid", story: "Hand-knitted caps and baby wear, made at home in Irbid since 2021.", isHomeBusiness: true),
         Booth(id: "little-loom", name: "Little Loom", categoryID: "clothes", rating: 4.7, city: "Amman", isHomeBusiness: true),
         Booth(id: "mira-modest", name: "Mira Modest", categoryID: "clothes", rating: 4.8, city: "Zarqa", isHomeBusiness: true),
         Booth(id: "sole-sisters", name: "Sole Sisters", categoryID: "shoes", rating: 4.6, city: "Amman", isHomeBusiness: true),
@@ -63,10 +68,13 @@ struct SampleBoothCatalog: BoothCatalog {
     ]
 
     private static let allProducts: [Product] = [
-        product("oversized-tee", "Oversized Tee", booth: "urban-tee", category: "clothes", price: 14),
+        product("oversized-tee", "Oversized Tee", booth: "jenzatak", category: "clothes", price: 14),
         product("wool-beanie", "Wool Beanie", booth: "nour-knits", category: "clothes", price: 9),
-        product("linen-abaya", "Linen Abaya", booth: "sahara-wear", category: "clothes", price: 45),
-        product("straight-jeans", "Straight Jeans", booth: "denim-lab", category: "clothes", price: 28),
+        product("baby-booties", "Baby Booties", booth: "nour-knits", category: "clothes", price: 7),
+        product("pom-cap", "Pom Cap", booth: "nour-knits", category: "clothes", price: 11),
+        product("knit-cardigan", "Knit Cardigan", booth: "nour-knits", category: "clothes", price: 24),
+        product("linen-abaya", "Linen Abaya", booth: "abayatom", category: "clothes", price: 45),
+        product("straight-jeans", "Straight Jeans", booth: "leo-jeans", category: "clothes", price: 28),
         product("white-sneakers", "White Sneakers", booth: "step-up", category: "shoes", price: 39),
         product("retro-runners", "Retro Runners", booth: "kicks-corner", category: "shoes", price: 52),
         product("leather-sandals", "Leather Sandals", booth: "sole-story", category: "shoes", price: 22),
@@ -82,6 +90,13 @@ struct SampleBoothCatalog: BoothCatalog {
         product("date-maamoul", "Date Maamoul Box", booth: "mamas-maamoul", category: "food", price: 8),
         product("cardamom-coffee", "Cardamom Coffee", booth: "bean-booth", category: "food", price: 7),
         product("zaatar-mix", "Zaatar Mix", booth: "zaatar-kitchen", category: "food", price: 5)
+    ]
+
+    private static let allReviews: [Review] = [
+        Review(id: "r1", boothID: "nour-knits", authorName: "Lina", rating: 5, comment: "Beautiful quality, my son loves his beanie."),
+        Review(id: "r2", boothID: "nour-knits", authorName: "Omar", rating: 5, comment: "Arrived in two days and well packed."),
+        Review(id: "r3", boothID: "nour-knits", authorName: "Sara", rating: 4, comment: "Exactly like the photos. A bit small, so size up."),
+        Review(id: "r4", boothID: "jenzatak", authorName: "Yazan", rating: 5, comment: "Great prints and the fabric is thick.")
     ]
 
     private static func product(
