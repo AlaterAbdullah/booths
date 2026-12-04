@@ -14,6 +14,5 @@ struct UserProfile {
 }
 
 extension UserProfile {
-    /// Placeholder user until sign-in exists.
     static let sample = UserProfile(name: "Abdullah", phoneNumber: "+962 7X XXX XXXX")
 }
