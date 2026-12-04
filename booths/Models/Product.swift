@@ -14,11 +14,8 @@ struct Product: Identifiable, Hashable {
     let price: Decimal
     let currencyCode: String
     var description: String? = nil
-    /// Sizes the shopper must choose from, e.g. ["S", "M", "L"]. Empty when the product has one size.
     var sizes: [String] = []
-    /// Colors the shopper must choose from. Empty when the product comes in one color.
     var colors: [ProductColor] = []
-    /// Photos in display order. Empty until the booth uploads them.
     var imageURLs: [URL] = []
 }
 

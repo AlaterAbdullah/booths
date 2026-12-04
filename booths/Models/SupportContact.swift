@@ -8,7 +8,6 @@
 import Foundation
 
 enum SupportContact {
-    /// Digits only, no "+" or spaces: WhatsApp and phone links need that.
     static let phoneNumber = "962776485345"
     static let email = "support@booths.app"
 
