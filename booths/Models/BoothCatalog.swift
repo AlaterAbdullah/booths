@@ -73,12 +73,11 @@ struct SampleBoothCatalog: BoothCatalog {
     ]
 
     private static let allProducts: [Product] = [
-        product("oversized-tee", "Oversized Tee", booth: "jenzatak", category: "clothes", price: 14),
+        product("oversized-tee", "Oversized Tee", booth: "jenzatak", price: 14),
         Product(
             id: "wool-beanie",
             name: "Wool Beanie",
             boothID: "nour-knits",
-            categoryID: "clothes",
             price: 9,
             currencyCode: currencyCode,
             description: "Hand-knitted from soft merino wool. Warm, stretchy, and machine washable at 30°.",
@@ -89,26 +88,26 @@ struct SampleBoothCatalog: BoothCatalog {
                 ProductColor(name: "Rust", hex: "993C1D")
             ]
         ),
-        product("baby-booties", "Baby Booties", booth: "nour-knits", category: "clothes", price: 7),
-        product("pom-cap", "Pom Cap", booth: "nour-knits", category: "clothes", price: 11),
-        product("knit-cardigan", "Knit Cardigan", booth: "nour-knits", category: "clothes", price: 24),
-        product("linen-abaya", "Linen Abaya", booth: "abayatom", category: "clothes", price: 45),
-        product("straight-jeans", "Straight Jeans", booth: "leo-jeans", category: "clothes", price: 28),
-        product("white-sneakers", "White Sneakers", booth: "step-up", category: "shoes", price: 39),
-        product("retro-runners", "Retro Runners", booth: "kicks-corner", category: "shoes", price: 52),
-        product("leather-sandals", "Leather Sandals", booth: "sole-story", category: "shoes", price: 22),
-        product("tote-bag", "Canvas Tote", booth: "lulu-bags", category: "accessories", price: 18),
-        product("classic-watch", "Classic Watch", booth: "time-kiosk", category: "accessories", price: 65),
-        product("gold-bracelet", "Gold Bracelet", booth: "golden-thread", category: "accessories", price: 35),
-        product("oud-perfume", "Oud Perfume", booth: "oud-house", category: "beauty", price: 40),
-        product("rose-serum", "Rose Serum", booth: "glow-jar", category: "beauty", price: 16),
-        product("kohl-pencil", "Kohl Pencil", booth: "kohl-co", category: "beauty", price: 6),
-        product("woven-basket", "Woven Basket", booth: "nest-decor", category: "home", price: 12),
-        product("clay-vase", "Clay Vase", booth: "clay-pots", category: "home", price: 20),
-        product("cotton-sheets", "Cotton Sheets", booth: "soft-sleep", category: "home", price: 33),
-        product("date-maamoul", "Date Maamoul Box", booth: "mamas-maamoul", category: "food", price: 8),
-        product("cardamom-coffee", "Cardamom Coffee", booth: "bean-booth", category: "food", price: 7),
-        product("zaatar-mix", "Zaatar Mix", booth: "zaatar-kitchen", category: "food", price: 5)
+        product("baby-booties", "Baby Booties", booth: "nour-knits", price: 7),
+        product("pom-cap", "Pom Cap", booth: "nour-knits", price: 11),
+        product("knit-cardigan", "Knit Cardigan", booth: "nour-knits", price: 24),
+        product("linen-abaya", "Linen Abaya", booth: "abayatom", price: 45),
+        product("straight-jeans", "Straight Jeans", booth: "leo-jeans", price: 28),
+        product("white-sneakers", "White Sneakers", booth: "step-up", price: 39),
+        product("retro-runners", "Retro Runners", booth: "kicks-corner", price: 52),
+        product("leather-sandals", "Leather Sandals", booth: "sole-story", price: 22),
+        product("tote-bag", "Canvas Tote", booth: "lulu-bags", price: 18),
+        product("classic-watch", "Classic Watch", booth: "time-kiosk", price: 65),
+        product("gold-bracelet", "Gold Bracelet", booth: "golden-thread", price: 35),
+        product("oud-perfume", "Oud Perfume", booth: "oud-house", price: 40),
+        product("rose-serum", "Rose Serum", booth: "glow-jar", price: 16),
+        product("kohl-pencil", "Kohl Pencil", booth: "kohl-co", price: 6),
+        product("woven-basket", "Woven Basket", booth: "nest-decor", price: 12),
+        product("clay-vase", "Clay Vase", booth: "clay-pots", price: 20),
+        product("cotton-sheets", "Cotton Sheets", booth: "soft-sleep", price: 33),
+        product("date-maamoul", "Date Maamoul Box", booth: "mamas-maamoul", price: 8),
+        product("cardamom-coffee", "Cardamom Coffee", booth: "bean-booth", price: 7),
+        product("zaatar-mix", "Zaatar Mix", booth: "zaatar-kitchen", price: 5)
     ]
 
     private static let allReviews: [Review] = [
@@ -122,9 +121,8 @@ struct SampleBoothCatalog: BoothCatalog {
         _ id: String,
         _ name: String,
         booth boothID: Booth.ID,
-        category categoryID: ShopCategory.ID,
         price: Decimal
     ) -> Product {
-        Product(id: id, name: name, boothID: boothID, categoryID: categoryID, price: price, currencyCode: currencyCode)
+        Product(id: id, name: name, boothID: boothID, price: price, currencyCode: currencyCode)
     }
 }

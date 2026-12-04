@@ -35,6 +35,6 @@ struct CompassCenterBadge: View {
 
 #Preview {
     CompassCenterBadge(
-        category: ShopCategory(id: "clothes", title: "category_clothes", symbolName: "tshirt"),
+        category: ShopCategory(id: "clothes", title: "Clothes", symbolName: "tshirt"),
         diameter: 120)
 }

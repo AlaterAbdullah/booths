@@ -26,10 +26,6 @@ final class ProductViewModel {
         self.booth = catalog.booth(withID: product.boothID)
     }
 
-    var placeholderSymbolName: String {
-        ShopCategory.symbolName(forCategoryID: product.categoryID)
-    }
-
     private var isSizeMissing: Bool { !product.sizes.isEmpty && selectedSize == nil }
     private var isColorMissing: Bool { !product.colors.isEmpty && selectedColor == nil }
 

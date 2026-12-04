@@ -10,7 +10,9 @@ import SwiftUI
 /// The product's photos, swiped sideways with page dots. Shows one placeholder tile while there are no photos.
 struct ProductGallery: View {
     let product: Product
-    let placeholderSymbolName: String
+
+    /// SF Symbol shown on the placeholder page while the product has no photos.
+    private let placeholderSymbolName = "bag"
 
     private let height: CGFloat = 360
 
@@ -44,5 +46,5 @@ struct ProductGallery: View {
 }
 
 #Preview {
-    ProductGallery(product: .preview, placeholderSymbolName: "tshirt")
+    ProductGallery(product: .preview)
 }

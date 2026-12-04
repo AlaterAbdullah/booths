@@ -18,9 +18,4 @@ final class BoothViewModel {
         self.products = catalog.products(ofBooth: booth.id)
         self.reviews = catalog.reviews(ofBooth: booth.id)
     }
-
-    /// The booth's category icon, shown on product tiles that have no photo yet.
-    var productPlaceholderSymbolName: String {
-        ShopCategory.symbolName(forCategoryID: booth.categoryID)
-    }
 }

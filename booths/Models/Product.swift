@@ -11,7 +11,6 @@ struct Product: Identifiable, Hashable {
     let id: String
     let name: String
     let boothID: Booth.ID
-    let categoryID: ShopCategory.ID
     let price: Decimal
     let currencyCode: String
     var description: String? = nil

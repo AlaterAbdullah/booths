@@ -11,7 +11,7 @@ import Foundation
 // Only previews should use these; real screens get their data from `BoothCatalog`.
 
 extension ShopCategory {
-    static let preview = defaultCategories[0]
+    static let preview = ShopCategory(id: "clothes", title: "Clothes", symbolName: "tshirt")
 }
 
 extension Booth {
@@ -24,9 +24,7 @@ extension Product {
         id: "oversized-tee",
         name: "Oversized Tee",
         boothID: "jenzatak",
-        categoryID: "clothes",
         price: 14,
         currencyCode: "JOD"
     )
-    static let previewList = SampleBoothCatalog().products(ofBooth: Booth.preview.id)
 }

@@ -19,7 +19,7 @@ struct ProductView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ProductGallery(product: viewModel.product, placeholderSymbolName: viewModel.placeholderSymbolName)
+                ProductGallery(product: viewModel.product)
                 details
                     .padding(16)
             }

@@ -9,18 +9,33 @@ import SwiftUI
 
 @Observable
 final class HomeViewModel {
-    let categories: [ShopCategory]
+    enum CategoriesState {
+        case loading
+        case loaded
+        case failed
+    }
+
+    private(set) var categories: [ShopCategory] = []
+    private(set) var categoriesState: CategoriesState = .loading
     private(set) var selectedCategory: ShopCategory?
     private(set) var needleRotation: Angle = .zero
     private let catalog: BoothCatalog
 
-    init(
-        categories: [ShopCategory] = ShopCategory.defaultCategories,
-        catalog: BoothCatalog = SampleBoothCatalog()
-    ) {
-        self.categories = categories
+    init(catalog: BoothCatalog = SampleBoothCatalog()) {
         self.catalog = catalog
-        self.selectedCategory = categories.first
+    }
+
+    /// Loads the compass categories once. Does nothing if they're already loaded.
+    func loadCategories() async {
+        guard categories.isEmpty else { return }
+        categoriesState = .loading
+        do {
+            categories = try await CategoryService.fetchCategories()
+            selectedCategory = categories.first
+            categoriesState = .loaded
+        } catch {
+            categoriesState = .failed
+        }
     }
 
     /// Shops and brands in the selected category (home businesses have their own row).

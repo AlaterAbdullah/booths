@@ -10,8 +10,9 @@ import SwiftUI
 /// A product photo (or placeholder tile) with its name and price underneath.
 struct ProductCard: View {
     let product: Product
+
     /// SF Symbol shown on the placeholder tile while the product has no photo.
-    let placeholderSymbolName: String
+    private let placeholderSymbolName = "bag"
 
     private let imageSide: CGFloat = 124
 
@@ -56,5 +57,5 @@ struct ProductCard: View {
 }
 
 #Preview {
-    ProductCard(product: .preview, placeholderSymbolName: ShopCategory.preview.symbolName)
+    ProductCard(product: .preview)
 }

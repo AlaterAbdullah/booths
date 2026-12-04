@@ -48,7 +48,7 @@ struct BoothView: View {
             LazyVGrid(columns: productColumns, spacing: 20) {
                 ForEach(viewModel.products) { product in
                     NavigationLink(value: product) {
-                        ProductCard(product: product, placeholderSymbolName: viewModel.productPlaceholderSymbolName)
+                        ProductCard(product: product)
                     }
                     .buttonStyle(.plain)
                 }

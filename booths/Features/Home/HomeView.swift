@@ -26,19 +26,47 @@ struct HomeView: View {
         ScrollView {
             VStack(spacing: 0) {
                 header
-                Text("home_compass_hint")
-                    .font(.subheadline)
-                    .foregroundStyle(Color(.brandNavy).opacity(0.6))
-                    .padding(.top, 16)
-                    .padding(.bottom, 24)
-                CategoryCompassView(viewModel: viewModel)
-                selectedCategoryContent
-                    .padding(.top, 32)
+                categoriesSection
             }
             .padding(.bottom, 24)
         }
         .scrollIndicators(.hidden)
         .background(Color(.background).ignoresSafeArea())
+        .task { await viewModel.loadCategories() }
+    }
+
+    /// The compass and its booths once categories arrive; a spinner while loading; a retry message if loading failed.
+    @ViewBuilder
+    private var categoriesSection: some View {
+        switch viewModel.categoriesState {
+        case .loading:
+            ProgressView()
+                .controlSize(.large)
+                .tint(Color(.brandOrange))
+                .frame(height: 310)
+        case .loaded:
+            Text("home_compass_hint")
+                .font(.subheadline)
+                .foregroundStyle(Color(.brandNavy).opacity(0.6))
+                .padding(.top, 16)
+                .padding(.bottom, 24)
+            CategoryCompassView(viewModel: viewModel)
+            selectedCategoryContent
+                .padding(.top, 32)
+        case .failed:
+            ContentUnavailableView {
+                Label("home_categories_failed_title", systemImage: "wifi.exclamationmark")
+            } description: {
+                Text("home_categories_failed_message")
+            } actions: {
+                Button("home_try_again") {
+                    Task { await viewModel.loadCategories() }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color(.brandOrange))
+            }
+            .foregroundStyle(Color(.brandNavy))
+        }
     }
 
     private var header: some View {
@@ -54,7 +82,7 @@ struct HomeView: View {
     private var selectedCategoryContent: some View {
         ZStack(alignment: .top) {
             if let category = viewModel.selectedCategory {
-                let categoryName = String(localized: category.title)
+                let categoryName = category.title
                 VStack(alignment: .leading, spacing: 28) {
                     HorizontalList(
                         title: Text("home_booths_in_category \(categoryName)"),
