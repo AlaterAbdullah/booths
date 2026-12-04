@@ -11,7 +11,7 @@ import Foundation
 struct Booth: Identifiable, Hashable {
     let id: String
     let name: String
-    let categoryID: ShopCategory.ID
+    let categoryID: Category.ID
     let rating: Double
     var city: String? = nil
     var story: String? = nil

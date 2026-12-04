@@ -11,7 +11,7 @@ import Foundation
 /// Where booths and products come from. Today it's sample data;
 /// later a backend-powered type will conform to the same protocol.
 protocol BoothCatalog {
-    func booths(in categoryID: ShopCategory.ID) -> [Booth]
+    func booths(in categoryID: Category.ID) -> [Booth]
     func booth(withID boothID: Booth.ID) -> Booth?
     func products(ofBooth boothID: Booth.ID) -> [Product]
     func reviews(ofBooth boothID: Booth.ID) -> [Review]
@@ -21,7 +21,7 @@ protocol BoothCatalog {
 struct SampleBoothCatalog: BoothCatalog {
     private static let currencyCode = "JOD"
 
-    func booths(in categoryID: ShopCategory.ID) -> [Booth] {
+    func booths(in categoryID: Category.ID) -> [Booth] {
         Self.allBooths.filter { $0.categoryID == categoryID }
     }
 

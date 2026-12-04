@@ -11,7 +11,7 @@ struct APIClient {
 
 
     func get<Response: Decodable>(_ path: String) async throws -> Response {
-        var request = URLRequest(url: baseURL.appending(path: path))
+        let request = URLRequest(url: baseURL.appending(path: path))
 
         let (data, response) = try await URLSession.shared.data(for: request)
         

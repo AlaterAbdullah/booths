@@ -9,7 +9,7 @@ import SwiftUI
 
 /// The navy circle in the middle of the compass showing the selected category.
 struct CompassCenterBadge: View {
-    let category: ShopCategory?
+    let category: Category?
     let diameter: CGFloat
 
     var body: some View {
@@ -35,6 +35,6 @@ struct CompassCenterBadge: View {
 
 #Preview {
     CompassCenterBadge(
-        category: ShopCategory(id: "clothes", title: "Clothes", symbolName: "tshirt"),
+        category: Category(id: "clothes", title: "Clothes", symbolName: "tshirt"),
         diameter: 120)
 }

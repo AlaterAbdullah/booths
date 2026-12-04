@@ -8,7 +8,8 @@
 import Foundation
 
 enum SupportContact {
-    static let phoneNumber = "+962 776 485 345"
+    /// Digits only, no "+" or spaces: WhatsApp and phone links need that.
+    static let phoneNumber = "962776485345"
     static let email = "support@booths.app"
 
     static var whatsAppURL: URL? { URL(string: "https://wa.me/\(phoneNumber)") }

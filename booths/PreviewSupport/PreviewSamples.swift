@@ -10,13 +10,13 @@ import Foundation
 // Ready-made values for Xcode previews, so each `#Preview` doesn't have to build its own.
 // Only previews should use these; real screens get their data from `BoothCatalog`.
 
-extension ShopCategory {
-    static let preview = ShopCategory(id: "clothes", title: "Clothes", symbolName: "tshirt")
+extension Category {
+    static let preview = Category(id: "clothes", title: "Clothes", symbolName: "tshirt")
 }
 
 extension Booth {
     static let preview = Booth(id: "nour-knits", name: "Nour Knits", categoryID: "clothes", rating: 4.9, city: "Irbid", isHomeBusiness: true)
-    static let previewList = SampleBoothCatalog().booths(in: ShopCategory.preview.id)
+    static let previewList = SampleBoothCatalog().booths(in: Category.preview.id)
 }
 
 extension Product {

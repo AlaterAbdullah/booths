@@ -15,9 +15,9 @@ final class HomeViewModel {
         case failed
     }
 
-    private(set) var categories: [ShopCategory] = []
+    private(set) var categories: [Category] = []
     private(set) var categoriesState: CategoriesState = .loading
-    private(set) var selectedCategory: ShopCategory?
+    private(set) var selectedCategory: Category?
     private(set) var needleRotation: Angle = .zero
     private let catalog: BoothCatalog
 
@@ -52,12 +52,12 @@ final class HomeViewModel {
         return catalog.booths(in: selectedCategory.id)
     }
 
-    func isSelected(_ category: ShopCategory) -> Bool {
+    func isSelected(_ category: Category) -> Bool {
         selectedCategory?.id == category.id
     }
 
     /// Clockwise angle of a category on the compass, measured from 12 o'clock.
-    func compassAngle(for category: ShopCategory) -> Angle {
+    func compassAngle(for category: Category) -> Angle {
         guard let index = categories.firstIndex(where: { $0.id == category.id }) else {
             return .zero
         }
@@ -65,7 +65,7 @@ final class HomeViewModel {
         return .degrees(Double(index) * degreesBetweenCategories)
     }
 
-    func select(_ category: ShopCategory) {
+    func select(_ category: Category) {
         guard !isSelected(category) else { return }
         selectedCategory = category
         rotateNeedle(toward: compassAngle(for: category))

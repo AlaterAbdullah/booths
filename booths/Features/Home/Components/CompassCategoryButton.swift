@@ -9,7 +9,7 @@ import SwiftUI
 
 /// A round category icon placed on the compass ring.
 struct CompassCategoryButton: View {
-    let category: ShopCategory
+    let category: Category
     let isSelected: Bool
     let diameter: CGFloat
     let onTap: () -> Void
