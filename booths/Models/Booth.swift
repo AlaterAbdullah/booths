@@ -7,15 +7,20 @@
 
 import Foundation
 
-/// A business that sells on Booths (a store, brand, or home business).
-struct Booth: Identifiable, Hashable {
+struct Booth: Identifiable, Hashable, Decodable {
     let id: String
     let name: String
-    let categoryID: Category.ID
     let rating: Double
+    var ratingCount: Int = 0
     var city: String? = nil
     var story: String? = nil
     var isHomeBusiness: Bool = false
     var logoURL: URL? = nil
     var coverURL: URL? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, city, isHomeBusiness, ratingCount
+        case rating = "ratingAverage"
+        case logoURL = "logoUrl"
+    }
 }

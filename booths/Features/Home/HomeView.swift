@@ -45,14 +45,17 @@ struct HomeView: View {
                 .tint(Color(.brandOrange))
                 .frame(height: 310)
         case .loaded:
-            Text("home_compass_hint")
-                .font(.subheadline)
-                .foregroundStyle(Color(.brandNavy).opacity(0.6))
-                .padding(.top, 16)
-                .padding(.bottom, 24)
-            CategoryCompassView(viewModel: viewModel)
-            selectedCategoryContent
-                .padding(.top, 32)
+        Text("home_compass_hint")
+            .font(.subheadline)
+            .foregroundStyle(Color(.brandNavy).opacity(0.6))
+            .padding(.top, 16)
+            .padding(.bottom, 24)
+        CategoryCompassView(viewModel: viewModel)
+        selectedCategoryContent
+            .padding(.top, 32)
+            .task(id: viewModel.selectedCategory?.id) {
+                await viewModel.loadBoothsForSelectedCategory()
+            }
         case .failed:
             ContentUnavailableView {
                 Label("home_categories_failed_title", systemImage: "wifi.exclamationmark")
@@ -82,35 +85,59 @@ struct HomeView: View {
     private var selectedCategoryContent: some View {
         ZStack(alignment: .top) {
             if let category = viewModel.selectedCategory {
-                let categoryName = category.title
-                VStack(alignment: .leading, spacing: 28) {
-                    HorizontalList(
-                        title: Text("home_booths_in_category \(categoryName)"),
-                        items: viewModel.shopsInSelectedCategory
-                    ) { booth in
-                        NavigationLink(value: booth) {
-                            BoothCard(booth: booth)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    HorizontalList(
-                        title: Text("home_home_businesses_in_category \(categoryName)"),
-                        items: viewModel.homeBusinessesInSelectedCategory
-                    ) { booth in
-                        NavigationLink(value: booth) {
-                            BoothWideCard(booth: booth)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .id(category.id)
-                .transition(.asymmetric(
-                    insertion: .opacity.combined(with: .offset(y: 16)),
-                    removal: .opacity
-                ))
+                boothsContent(categoryName: category.title)
+                    .id(category.id)
+                    .transition(.asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 16)),
+                        removal: .opacity
+                    ))
             }
         }
         .animation(.easeOut(duration: 0.35).delay(0.1), value: viewModel.selectedCategory?.id)
+    }
+
+    /// A spinner while the booths load, the two booth rows once they arrive, or a retry button if loading failed.
+    @ViewBuilder
+    private func boothsContent(categoryName: String) -> some View {
+        switch viewModel.boothsState {
+        case .loading:
+            ProgressView()
+                .tint(Color(.brandOrange))
+                .frame(maxWidth: .infinity, minHeight: 120)
+        case .loaded:
+            VStack(alignment: .leading, spacing: 28) {
+                HorizontalList(
+                    title: Text("home_booths_in_category \(categoryName)"),
+                    items: viewModel.shopsInSelectedCategory
+                ) { booth in
+                    NavigationLink(value: booth) {
+                        BoothCard(booth: booth)
+                    }
+                    .buttonStyle(.plain)
+                }
+                HorizontalList(
+                    title: Text("home_home_businesses_in_category \(categoryName)"),
+                    items: viewModel.homeBusinessesInSelectedCategory
+                ) { booth in
+                    NavigationLink(value: booth) {
+                        BoothWideCard(booth: booth)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        case .failed:
+            VStack(spacing: 12) {
+                Text("home_categories_failed_message")
+                    .font(.subheadline)
+                    .foregroundStyle(Color(.brandNavy).opacity(0.6))
+                Button("home_try_again") {
+                    Task { await viewModel.loadBoothsForSelectedCategory() }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color(.brandOrange))
+            }
+            .frame(maxWidth: .infinity, minHeight: 120)
+        }
     }
 }
 

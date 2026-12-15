@@ -39,6 +39,6 @@ struct BoothLogo: View {
 }
 
 #Preview {
-    BoothLogo(booth: Booth(id: "clothe8989s", name: "H&M", categoryID: "clothes", rating: 3.5), diameter: 56)
+    BoothLogo(booth: Booth(id: "clothe8989s", name: "H&M", rating: 3.5), diameter: 56)
         
 }

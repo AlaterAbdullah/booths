@@ -21,7 +21,7 @@ struct BoothView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                BoothHeader(booth: viewModel.booth, reviewCount: viewModel.reviews.count)
+                BoothHeader(booth: viewModel.booth, reviewCount: viewModel.booth.ratingCount)
                 BoothTabBar(selection: $selectedTab)
                 selectedTabContent
             }

@@ -114,6 +114,6 @@ struct ProductView: View {
 
 #Preview {
     NavigationStack {
-        ProductView(product: SampleBoothCatalog().products(ofBooth: "nour-knits")[0])
+        ProductView(product: .preview)
     }
 }

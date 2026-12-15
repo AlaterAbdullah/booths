@@ -10,12 +10,11 @@ import Foundation
 @Observable
 final class BoothViewModel {
     let booth: Booth
-    let products: [Product]
-    let reviews: [Review]
+    // Empty until the backend serves a booth's products and reviews.
+    let products: [Product] = []
+    let reviews: [Review] = []
 
-    init(booth: Booth, catalog: BoothCatalog = SampleBoothCatalog()) {
+    init(booth: Booth) {
         self.booth = booth
-        self.products = catalog.products(ofBooth: booth.id)
-        self.reviews = catalog.reviews(ofBooth: booth.id)
     }
 }

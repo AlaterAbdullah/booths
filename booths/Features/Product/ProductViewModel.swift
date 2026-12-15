@@ -11,7 +11,8 @@ import Foundation
 final class ProductViewModel {
     let product: Product
     /// The booth selling this product, for the row that links to its page.
-    let booth: Booth?
+    /// Nil until the backend serves products with their booth.
+    let booth: Booth? = nil
 
     var selectedSize: String? {
         didSet { isAddedToCart = false }
@@ -21,9 +22,8 @@ final class ProductViewModel {
     }
     private(set) var isAddedToCart = false
 
-    init(product: Product, catalog: BoothCatalog = SampleBoothCatalog()) {
+    init(product: Product) {
         self.product = product
-        self.booth = catalog.booth(withID: product.boothID)
     }
 
     private var isSizeMissing: Bool { !product.sizes.isEmpty && selectedSize == nil }
